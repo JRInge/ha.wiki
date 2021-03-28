@@ -1,0 +1,4 @@
+Notes for turning a dumb 9V door chime into a smart doorbell.
+
+* [Getting started with the D1 mini](https://gist.github.com/carljdp/e6a3f5a11edea63c2c14312b534f4e53)
+* [Beginners Guide to Wiring Things to the GPIO](https://www.raspberrypi.org/forums/viewtopic.php?f=44&t=216304)
