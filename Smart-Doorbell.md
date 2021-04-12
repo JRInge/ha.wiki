@@ -1,6 +1,7 @@
 Notes for turning a dumb 9V door chime into a smart doorbell.
 
 * Set up [[Lubuntu 18.04 LTS Development Environment]]
+* [[Zeroconf MQTT set-up]]
 
 ## References
 
