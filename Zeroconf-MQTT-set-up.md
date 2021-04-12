@@ -45,3 +45,4 @@ The DNS-SD details from the mDNS object can then be used to subscribe to the bro
 
 References:
 1. https://forums.balena.io/t/simply-announcing-advertising-an-mqtt-service-via-avahi-mdns/158122/1
+2. http://dagrende.blogspot.com/2017/02/find-mqtt-broker-without-hard-coded-ip.html
