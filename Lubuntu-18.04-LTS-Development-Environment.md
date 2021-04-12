@@ -1,5 +1,3 @@
-# Lubuntu 18.04 LTS Development Environment
-
 Chosen as a reasonably lightweight OS to run on an old 32-bit Intel Core Duo laptop, to program the ESP32 MCU.
 
 Get up-to-date as follows:
