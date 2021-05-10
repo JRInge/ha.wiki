@@ -17,12 +17,12 @@ On the ESP32, we use the [`ESPmDNS`](https://github.com/espressif/arduino-esp32/
     
     ...
 
-    const char* hostname = "myhost";
+    const char* clientId = "myhost";
     IPAddress mqttServer;
     int mqttPort;
     
     Serial.print("Setting up mDNS: ");
-    if (!MDNS.begin(hostname)) { 
+    if (!MDNS.begin(clientId)) { 
       Serial.println("[Fail]");
     } else {
       Serial.println("[OK]");
