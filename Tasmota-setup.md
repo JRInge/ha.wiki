@@ -13,4 +13,23 @@ Rather than open up the switch and solder things to it, I wanted to install Tasm
 5. Tuya-Convert sets up a new wifi access point called `vtrust-flash`, which you need to connect to using a mobile phone or other device.
 6. Plug in the UP111 and switch it on. Do not plug anything else into it. Since my UP111 had never been paired to a network, it went straight into config mode (fast blue flashing LED). You might need to push and hold the power button to get it into config mode.
 7. When ready, Tuya-Convert backs up the original Tuya firmware.  I then chose to upload the basic Tasmota firmware image.
-8. The UP111 then restarts, and starts to broadcast a `tasmota-xxxxxx` wifi access point.
+8. The UP111 then restarts, and starts to broadcast a `tasmota_xxxxxx-####` wifi access point.
+
+## Initial Configuration
+
+1. Power up the UP111.  If it is already on, you may need to switch it off and on again to restart its web interface.
+1. Connect to the `tasmota` access point, and browse to `192.168.4.1`.
+2. Enter your normal wifi access details, and save.  The UP111 should restart and connect to your normal wifi.
+4. Use your router management page or an IP scanner to find the IP address for the UP111, then open it in a web browser.
+5. In the Tasmota menu, go to Configuration / Configure Other. Paste in the UP111 configuration template from the [Tasmota Templates Repository](https://templates.blakadder.com/2nice-UP111.html):
+
+    `{"NAME":"2NICE UP111","GPIO":[0,158,0,17,134,132,0,0,131,56,21,0,0],"FLAG":0,"BASE":18}`
+
+7. Tick the 'Activate' box, and save. The device restarts.
+8. In the Tasmota menu, go to Configuration / MQTT, enter your MQTT broker details.
+
+
+## To Do
+
+* Home Assistant discovery support.
+* Compile a custom binary with mDNS enabled, to allow Tasmota to [auto-detect the MQTT server](https://github.com/arendst/Tasmota/discussions/11403).
