@@ -2,7 +2,11 @@ Adding a system user for the radio:
 
     sudo adduser rtlsdr --system --no-create-home --ingroup plugdev
 
+`/etc/rtl_433.conf`:
 
+    frequency 433550000
+    protocol 36
+    output mqtt://localhost:1883,events
 
 # When is ACTION=="add" (un)necessary in a Udev rule?
 
