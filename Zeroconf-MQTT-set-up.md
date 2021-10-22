@@ -1,6 +1,6 @@
-An MQTT client needs to know the address of the message broker to connect to. If using a broker on the local network, we can use a Zeroconf approach to avoid having to hard code the broker's IP address or hostname into the device firmware.  Instead we can use [DNS-SD](https://en.wikipedia.org/wiki/Zero-configuration_networking#DNS-SD) and Avahi/Bonjour to discover the server hosting the MQTT broker.
+An MQTT client needs to know the address of the message broker to connect to. If using a broker on the local network, we can use a Zeroconf approach to avoid having to hard code the broker's IP address or hostname into the client device's firmware.  Instead we can use [DNS-SD](https://en.wikipedia.org/wiki/Zero-configuration_networking#DNS-SD) and Avahi/Bonjour to discover the server hosting the MQTT broker.
 
-For this to work, the MQTT service needs to be advertised.  On a Linux system, Avahi can be configured to do this by including the following in `/etc/avahi/services/mqtt.service`:
+For this to work, the MQTT service needs to be advertised.  On a Linux host system, Avahi can be configured to do this by including the following in `/etc/avahi/services/mqtt.service`:
 
     <!DOCTYPE service-group SYSTEM "avahi-service.dtd">
     <service-group>
@@ -11,7 +11,7 @@ For this to work, the MQTT service needs to be advertised.  On a Linux system, A
       </service>
     </service-group>
 
-On the ESP32, we use the [`ESPmDNS`](https://github.com/espressif/arduino-esp32/tree/master/libraries/ESPmDNS) library for service discovery:
+On an ESP32 client device, we can use the [`ESPmDNS`](https://github.com/espressif/arduino-esp32/tree/master/libraries/ESPmDNS) library for service discovery:
 
     #include <ESPmDNS.h>
     
@@ -26,7 +26,7 @@ On the ESP32, we use the [`ESPmDNS`](https://github.com/espressif/arduino-esp32/
       Serial.println("[Fail]");
     } else {
       Serial.println("[OK]");
-      Serial.println("Querying MQTT broker: ");
+      Serial.print("Querying MQTT broker: ");
     
       int n = MDNS.queryService("mqtt", "tcp");
     
